@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-DOME | Enterprise-Grade Network Sovereignty</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Outfit:wght@200;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --terminal-green: #00ff41;
+            --cyber-void: #020408;
+            --border-glow: rgba(0, 255, 65, 0.2);
+            --danger-red: #ff3e3e;
+            --data-blue: #00d1ff;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: var(--cyber-void);
+            color: var(--terminal-green);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .outfit { font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: -2px; }
+
+        /* 1. TOP COMMAND BAR */
+        .navbar {
+            background: rgba(2, 4, 8, 0.95);
+            border-bottom: 1px solid var(--terminal-green);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand { font-size: 1.5rem; font-weight: 900; color: white !important; }
+        .nav-link { color: var(--terminal-green) !important; font-size: 0.75rem; font-weight: 700; margin: 0 15px; opacity: 0.7; }
+        .nav-link:hover { opacity: 1; text-shadow: 0 0 10px var(--terminal-green); }
+
+        /* 2. HERO: SYSTEM INITIALIZATION */
+        .hero-section {
+            height: 95vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid var(--terminal-green);
+            background: radial-gradient(circle at 70% 30%, #003310 0%, transparent 50%);
+        }
+        .hero-title { font-size: clamp(3rem, 8vw, 7rem); color: white; line-height: 0.85; margin-bottom: 30px; }
+        .terminal-box {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            font-size: 0.8rem;
+            box-shadow: inset 0 0 20px var(--border-glow);
+        }
+
+        /* 3. LIVE THREAT MAP MODULE */
+        .map-section { padding: 100px 0; background: #04080f; }
+        .map-container {
+            height: 500px;
+            border: 1px solid #1a2a1a;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg') center/contain no-repeat;
+            opacity: 0.4;
+            position: relative;
+        }
+        .pulse {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: var(--danger-red);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--danger-red);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+
+        /* 4. DEFENSE ECOSYSTEM (BENTO) */
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .bento-card {
+            border: 1px solid #1a2a1a;
+            padding: 40px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-card:hover { border-color: var(--terminal-green); background: rgba(0,255,65,0.02); }
+        .bento-card::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 0;
+            background: var(--terminal-green); transition: 0.3s;
+        }
+        .bento-card:hover::after { height: 100%; }
+
+        /* 5. SECTOR ANALYSIS (Tabs/Vertical) */
+        .sector-link {
+            padding: 20px;
+            border-bottom: 1px solid #1a2a1a;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+        }
+        .sector-link.active { background: var(--terminal-green); color: black; }
+
+        /* 6. SECURITY TIERS (Pricing) */
+        .tier-card {
+            background: #080c14;
+            border: 1px solid #1a2a1a;
+            padding: 50px 30px;
+            height: 100%;
+        }
+        .tier-featured { border: 1px solid var(--terminal-green); box-shadow: 0 0 30px var(--border-glow); }
+
+        /* 7. WHITEPAPER REPOSITORY */
+        .paper-item {
+            display: flex;
+            padding: 25px 0;
+            border-bottom: 1px solid #1a2a1a;
+            align-items: center;
+        }
+        .paper-tag { background: #1a2a1a; padding: 4px 12px; font-size: 0.7rem; margin-right: 20px; }
+
+        /* 8. TESTIMONIALS / LOGOS */
+        .logo-cloud img { height: 30px; opacity: 0.3; filter: grayscale(1) invert(1); margin: 20px; }
+
+        /* 9. GLOBAL FOOTER */
+        footer { padding: 100px 0 50px; border-top: 1px solid #1a2a1a; }
+
+        /* UTILITIES */
+        .btn-cyber {
+            background: var(--terminal-green);
+            color: black;
+            font-weight: 900;
+            border-radius: 0;
+            padding: 15px 40px;
+            border: none;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
+        }
+        .text-glow { text-shadow: 0 0 10px var(--terminal-green); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">[CYBER_DOME]</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-link">SYSTEMS_HUB</li>
+                    <li class="nav-link">THREAT_INTEL</li>
+                    <li class="nav-link">WHITEPAPERS</li>
+                    <li class="nav-link">PARTNERS</li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <small class="text-white fw-bold">ENCRYPTED_PORTAL</small>
+                    <button class="btn btn-outline-success btn-sm rounded-0">AUTH_CONNECT</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <span class="text-glow small mb-3 d-block">> SYSTEM_STATUS: ARMED_AND_READY</span>
+                    <h1 class="hero-title">WE OWN <br> THE <span class="text-glow">FIREWALL.</span></h1>
+                    <p class="lead text-white opacity-50 mb-5">Enterprise-grade network sovereignty for the fortune 500. We don't just detect threats—we anticipate their creation.</p>
+                    <div class="d-flex gap-4">
+                        <button class="btn-cyber">DEPLOY DEFENSE</button>
+                        <button class="btn btn-outline-light rounded-0 px-4">VIEW CASE STUDIES</button>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="terminal-box">
+                        <div class="text-white opacity-50 mb-2">RUNNING_DAEMON: SOC_VERIFIED</div>
+                        <div class="small">
+                            [OK] SSL_TUNNEL_INITIATED<br>
+                            [OK] QUANTUM_KEY_EXCHANGE_SYNCED<br>
+                            [OK] NO_THREATS_DETECTED_IN_LOCAL_NODE<br>
+                            <span class="text-danger">[WARN] EXTERNAL_PROBE_BLOCKED [IP: 192.168.1.1]</span><br>
+                            [OK] LOAD_BALANCER_AT_14%<br>
+                            > READY_FOR_INPUT...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="map-section text-center">
+        <div class="container">
+            <h2 class="outfit h1 mb-3">GLOBAL_THREAT_MONITOR</h2>
+            <p class="small text-muted mb-5">REAL-TIME DATA FROM OUR SENSORS ACROSS 140 COUNTRIES</p>
+            <div class="map-container mb-5">
+                <div class="pulse" style="top:30%; left:20%"></div> <div class="pulse" style="top:45%; left:48%"></div> <div class="pulse" style="top:55%; left:75%"></div> </div>
+            <div class="row text-start mt-5">
+                <div class="col-md-3">
+                    <h5 class="text-white">1.2M</h5>
+                    <small>Daily Attacks Blocked</small>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">12ms</h5>
+                    <small>Mean Time to Respond</small>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">99.99%</h5>
+                    <small>Uptime SLA Guaranteed</small>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">2.4 PB</h5>
+                    <small>Monthly Data Scanned</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="outfit display-5 mb-5">THE_ECOSYSTEM</h2>
+        <div class="bento-grid">
+            <div class="bento-card" style="grid-column: span 2;">
+                <h4 class="text-white">Neural Net Detection</h4>
+                <p class="small opacity-50">Self-evolving AI models that learn from globally shared threat signatures to protect your specific network topology.</p>
+                <a href="#" class="text-decoration-none text-success small fw-bold">READ_PROTOCOL →</a>
+            </div>
+            <div class="bento-card">
+                <h4 class="text-white">Zero Trust</h4>
+                <p class="small opacity-50">Never trust, always verify every single packet.</p>
+            </div>
+            <div class="bento-card">
+                <h4 class="text-white">Honeypots</h4>
+                <p class="small opacity-50">Decoy servers to trap and study attackers.</p>
+            </div>
+            <div class="bento-card" style="grid-column: span 2;">
+                <h4 class="text-white">Compliance Automation</h4>
+                <p class="small opacity-50">Instantly generate reports for SOC2, HIPAA, and GDPR audits with a single command.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid py-5 my-5 bg-dark">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-4">
+                    <h3 class="outfit text-white mb-4">Vertical_Solutions</h3>
+                    <div class="sector-link active"><span>FINANCE</span> <span>+</span></div>
+                    <div class="sector-link"><span>GOVERNMENT</span> <span>+</span></div>
+                    <div class="sector-link"><span>HEALTHCARE</span> <span>+</span></div>
+                    <div class="sector-link"><span>LOGISTICS</span> <span>+</span></div>
+                </div>
+                <div class="col-lg-7 offset-lg-1">
+                    <div class="p-5 border border-success">
+                        <h2 class="text-white">Financial Security</h2>
+                        <p class="my-4 opacity-50">For institutions processing billions, our architecture provides air-gapped backups and quantum-resistant tunneling to ensure that transactions are immutable and invisible to outsiders.</p>
+                        <ul class="list-unstyled">
+                            <li>> SWIFT Network Shielding</li>
+                            <li>> Cold-Storage Monitoring</li>
+                            <li>> Anti-Fraud Pattern Recognition</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="outfit h1">Service_Packages</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="tier-card">
+                    <h4 class="outfit">SENTINEL</h4>
+                    <h2 class="text-white my-4">$2,400<small class="fs-6">/mo</small></h2>
+                    <ul class="list-unstyled small opacity-50 mb-5">
+                        <li class="mb-2">✓ 24/7 Monitoring</li>
+                        <li class="mb-2">✓ Basic Vulnerability Scans</li>
+                        <li class="mb-2">✓ Email Support</li>
+                    </ul>
+                    <button class="btn btn-outline-success w-100 rounded-0">INITIALIZE</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tier-card tier-featured">
+                    <div class="badge bg-success mb-3">RECOMMENDED</div>
+                    <h4 class="outfit">GUARDIAN</h4>
+                    <h2 class="text-white my-4">$8,900<small class="fs-6">/mo</small></h2>
+                    <ul class="list-unstyled small mb-5">
+                        <li class="mb-2">✓ AI Threat Hunting</li>
+                        <li class="mb-2">✓ Full SOC Integration</li>
+                        <li class="mb-2">✓ 15-Min Response SLA</li>
+                        <li class="mb-2">✓ Weekly Penetration Testing</li>
+                    </ul>
+                    <button class="btn-cyber w-100">DEPLOY NOW</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tier-card">
+                    <h4 class="outfit">FORTRESS</h4>
+                    <h2 class="text-white my-4">CUSTOM</h2>
+                    <p class="small opacity-50 mb-5">Tailored infrastructure for multi-national corporations with 10k+ employees.</p>
+                    <button class="btn btn-outline-success w-100 rounded-0">CONSULT ANALYST</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 my-5">
+        <h3 class="outfit mb-5">Intelligence_Reports</h3>
+        <div class="paper-item">
+            <span class="paper-tag">REPORT</span>
+            <div class="flex-grow-1"><h5 class="text-white mb-0">The Rise of Quantum Decryption in 2026</h5></div>
+            <a href="#" class="text-success small fw-bold text-decoration-none">DOWNLOAD.PDF</a>
+        </div>
+        <div class="paper-item">
+            <span class="paper-tag">TECH_BRIEF</span>
+            <div class="flex-grow-1"><h5 class="text-white mb-0">Securing Remote Workflows with Micro-Segmentation</h5></div>
+            <a href="#" class="text-success small fw-bold text-decoration-none">DOWNLOAD.PDF</a>
+        </div>
+        <div class="paper-item">
+            <span class="paper-tag">CASE_STUDY</span>
+            <div class="flex-grow-1"><h5 class="text-white mb-0">How Global-Bank Resisted a Nation-State Actor</h5></div>
+            <a href="#" class="text-success small fw-bold text-decoration-none">DOWNLOAD.PDF</a>
+        </div>
+    </section>
+
+    <section class="container py-5 text-center">
+        <div class="logo-cloud">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="">
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <h3 class="text-white outfit">CYBER_DOME</h3>
+                    <p class="small opacity-50 mt-4">Automated Defense. Human-Verified Results.<br>Trusted by 42% of Global Financial Institutions.</p>
+                </div>
+                <div class="col-6 col-md-2 offset-lg-2">
+                    <h6 class="text-white mb-4">RESOURCES</h6>
+                    <ul class="list-unstyled small lh-lg">
+                        <li>Threat Map</li>
+                        <li>API Documentation</li>
+                        <li>Security Audits</li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="text-white mb-4">COMPANY</h6>
+                    <ul class="list-unstyled small lh-lg">
+                        <li>About Lab</li>
+                        <li>Ethics Charter</li>
+                        <li>Contact Command</li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="text-white mb-4">SYSTEMS</h6>
+                    <div class="d-flex flex-column gap-2 small">
+                        <span><span class="text-success">●</span> GLOBAL_NODES: UP</span>
+                        <span><span class="text-success">●</span> ENCRYPTION: active</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 pt-5 border-top border-dark text-center small opacity-30">
+                &copy; 2026 CYBER_DOME GLOBAL DEFENSE SYSTEMS. END_OF_TRANSMISSION.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
